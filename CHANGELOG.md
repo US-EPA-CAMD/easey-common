@@ -1,3 +1,10 @@
+## [21.6.6](https://github.com/US-EPA-CAMD/easey-common/compare/v21.6.5...v21.6.6) (2026-12-08)
+
+
+### Bug Fixes
+
+* [#7305](https://github.com/US-EPA-CAMD/easey-common/issues/7305) logs sent to Cloud.gov now use JSON format ([96ba192](https://github.com/US-EPA-CAMD/easey-common/commit/96ba192e5582d3623e8f2268b3b91ad00c94948c))
+
 ## [21.6.5](https://github.com/US-EPA-CAMD/easey-common/compare/v21.6.4...v21.6.5) (2026-10-08)
 
 
