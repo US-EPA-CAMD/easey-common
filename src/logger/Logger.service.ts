@@ -1,32 +1,23 @@
 import { ConsoleLogger, Injectable, LogLevel, Scope } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { createJsonConsoleLogger, serializeError } from './json-logger';
 const { createLogger, format, transports } = require('winston');
 
 @Injectable({ scope: Scope.TRANSIENT })
 export class Logger extends ConsoleLogger {
   private consoleLogInstance: ReturnType<typeof createLogger>;
   private fileLogInstance: ReturnType<typeof createLogger>;
-  private auditLogInstance: ReturnType<typeof createLogger>;
   private isDevelopment = false;
 
   constructor(private readonly configService: ConfigService) {
-    super();
-
-    const { combine, json, metadata, prettyPrint, printf, timestamp } = format;
-
-    this.consoleLogInstance = createLogger({
-      format: combine(json(), prettyPrint()),
-      transports: [new transports.Console({})],
+    super({
+      json: configService.get<string>('app.env') !== 'local-dev',
+      colors: configService.get<string>('app.env') === 'local-dev',
     });
 
-    const infoFormat = printf(({ message }) => {
-      return `${message}`;
-    });
+    const { combine, json, metadata, timestamp } = format;
 
-    this.auditLogInstance = createLogger({
-      format: combine(json(), infoFormat),
-      transports: [new transports.Console({})],
-    });
+    this.consoleLogInstance = createJsonConsoleLogger();
 
     if (this.configService.get<string>('app.env') === 'local-dev') {
       this.isDevelopment = true;
@@ -77,20 +68,63 @@ export class Logger extends ConsoleLogger {
   }
 
   error(message: any, stack?: string, context?: string, args?: object) {
-    super.error(message, stack, context);
-    if (!this.isDevelopment) {
-      //If in local development mode only show the internal errors
-      this.consoleLogInstance.error(message, { ...args });
+    if (this.isDevelopment) {
+      super.error(message, stack, context);
+    } else if (this.isLevelEnabled('error')) {
+      this.consoleLogInstance.error({
+        ...(message instanceof Error ? serializeError(message) : {}),
+        ...args,
+        message: message instanceof Error ? message.message : message,
+        ...(context || this.context
+          ? { context: context || this.context }
+          : {}),
+        ...(stack ? { stack } : {}),
+      });
     }
   }
 
   info(message: any, ...optionalParams: [...any, string?]) {
-    super.log(JSON.stringify(message), ...optionalParams);
+    super.log(message, ...optionalParams);
   }
 
   auditLog(message: any, ...optionalParams: [...any, string?]) {
     if (this.configService.get<boolean>('app.enableAuditLog')) {
-      this.auditLogInstance.info(JSON.stringify(message), ...optionalParams);
+      this.consoleLogInstance.log('info', {
+        ...(message && typeof message === 'object' ? message : { message }),
+        ...(this.context ? { context: this.context } : {}),
+        ...(optionalParams.length ? { data: optionalParams } : {}),
+      });
     }
+  }
+
+  protected printMessages(
+    messages: any[],
+    context = '',
+    logLevel: LogLevel = 'log',
+    writeStreamType?: 'stdout' | 'stderr',
+    errorStack?: string,
+  ) {
+    if (this.isDevelopment) {
+      super.printMessages(
+        messages,
+        context,
+        logLevel,
+        writeStreamType,
+        errorStack,
+      );
+      return;
+    }
+
+    const message = messages[0];
+    this.consoleLogInstance.log(
+      logLevel === 'log' ? 'info' : logLevel === 'fatal' ? 'error' : logLevel,
+      {
+        ...(message instanceof Error ? serializeError(message) : {}),
+        message: message instanceof Error ? message.message : message,
+        ...(messages.length > 1 ? { data: messages.slice(1) } : {}),
+        ...(context ? { context } : {}),
+        ...(errorStack ? { stack: errorStack } : {}),
+      },
+    );
   }
 }
