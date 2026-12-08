@@ -23,6 +23,11 @@ These instructions will get you a copy of the project up and running and downloa
 - Import desired files from folder within package.
 - For example, to insert the logger: ``` import { Logger } from '@us-epa-camd/easey-common/logger'; ```
 
+### Cloud.gov JSON logging
+
+Import `@us-epa-camd/easey-common/logger/register` before other imports in the application's entry point. This routes Nest startup and legacy console messages to single-line JSON on stdout/stderr. The shared `Logger` preserves structured messages, exception metadata, stacks and error causes without emitting a second copy of an error. Local-development console and file logging remain available.
+
+Use `new TypeOrmLogger(sqlLogging)` from `@us-epa-camd/easey-common/logger` in each TypeORM connection configuration, retaining the existing logging options. Failed queries and their errors are emitted together, without SQL color codes.
 # Adding and publishing to easey-common
 
 ## Getting Started 
