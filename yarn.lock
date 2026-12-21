@@ -817,9 +817,9 @@
   integrity sha512-68pFJgu+/AZbWkGu65Z3r55bTsCPlgyKaV4BSG8yUAD72q1PPuyVRgUwFv6BxdnibTUHlyxm06FmYWNC+bjN7A==
 
 "@nestjs/common@^11.2.3":
-  version "11.2.13"
-  resolved "https://registry.yarnpkg.com/@nestjs/common/-/common-11.2.13.tgz#f7d0ac2564350811481dd4e10ef226e36534206b"
-  integrity sha512-VbsaODnNRy1CwdvJYYvrUq7EhOGl0EqnNRB87Ds1oVWITpBJb4O+eku+IsjkcAGgohmp+sb+BKHFdrIqC5vi2A==
+  version "11.2.14"
+  resolved "https://registry.yarnpkg.com/@nestjs/common/-/common-11.2.14.tgz#f6f579aff96738221acc2c3572c52eceaaf9437f"
+  integrity sha512-bsj9gPWe0nPp4Pdl6wd0BA2WKY29cXQDUCnCyq0x8Rs/9xvlMhwu3wmqkluQxi/0OALmryBx6/zGq723athmPw==
   dependencies:
     uid "2.0.2"
     file-type "21.3.4"
@@ -837,9 +837,9 @@
     lodash "4.18.1"
 
 "@nestjs/core@^11.2.3":
-  version "11.2.13"
-  resolved "https://registry.yarnpkg.com/@nestjs/core/-/core-11.2.13.tgz#055766a500a9e379c1d783b9b0f5b1b36e2eb4bb"
-  integrity sha512-F3ZuvkvbrzoH8+gog73QBqQsZe5TkB3lWcfJnLTFUGgMbOVfC+aFbccFStdkkb0jd0V7WM5tLeFChvLFro6vKg==
+  version "11.2.14"
+  resolved "https://registry.yarnpkg.com/@nestjs/core/-/core-11.2.14.tgz#7d78159254d17a004e405614a5eba14540ef26c3"
+  integrity sha512-C07x/JnzfRYCKodZQ1s5/UOlZ7Zdxhluha3CC/o/+MLPu/oDTZDIad6t34OjoGOc6Spt5tarDLEmckOtkBQzlw==
   dependencies:
     uid "2.0.2"
     fast-safe-stringify "2.1.1"
@@ -873,9 +873,9 @@
     check-disk-space "3.4.0"
 
 "@nestjs/testing@^11.2.3":
-  version "11.2.13"
-  resolved "https://registry.yarnpkg.com/@nestjs/testing/-/testing-11.2.13.tgz#336e3e5131eea5b14fc31371d2694eada544f5ec"
-  integrity sha512-HugFE6CTPE0F3XuhEgCgB5STYOrapmMJ1jBU0CS4ypagwNWe+tsiCgsUTF8KrFVp8UaHwbFlePa7a0yHqBizrQ==
+  version "11.2.14"
+  resolved "https://registry.yarnpkg.com/@nestjs/testing/-/testing-11.2.14.tgz#febd64fab5ee1f2af5a389ced00771088cb83ea8"
+  integrity sha512-NJ3YWO/47WmbUV0LkWxZGslAUzQ4/UpjiJWAdAZowYUuMJXUyuYfaftRL1UW/Yu6AKPY3o90dnPfclKVxNFeMw==
   dependencies:
     tslib "2.8.1"
 
