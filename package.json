@@ -27,7 +27,8 @@
   "resolutions": {
     "xml2js": "^0.5.0",
 	"qs": "^6.16.1",
-	"postcss-selector-parser": "^7.1.6"
+	"postcss-selector-parser": "^7.1.6",
+	"http-cache-semantics": "^4.3.0"
   },
   "dependencies": {
     "@golevelup/ts-jest": "^3.0.0",
